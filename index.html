@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+
+    <!-- ================= META ================= -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloudy</title>
+
+    <!-- ================= STYLES ================= -->
+    <link rel="stylesheet" href="src/css/style.css">
+</head>
+<body>
+
+<!-- ================= APP WRAPPER ================= -->
+<div class="app">
+
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="widget sidebar">
+
+        <!-- ===== Sidebar Top ===== -->
+        <div class="sidebar__top">
+            <!-- Logo -->
+            <div class="sidebar__logo logo">
+                <svg class="logo__icon" width="25" height="38" aria-hidden="true">
+                    <use href="src/icons/sprite.svg#logo"></use>
+                </svg>
+                <span class="logo__text">SkySense</span>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="sidebar__nav" aria-label="Main navigation">
+                <a href="#" class="sidebar__action" aria-label="Home">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="src/icons/sprite.svg#Vector"></use>
+                    </svg>
+                </a>
+                <a href="#" class="sidebar__action" aria-label="Dashboard">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="src/icons/sprite.svg#dashboard"></use>
+                    </svg>
+                </a>
+                <a href="#" class="sidebar__action" aria-label="Geolocation">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="src/icons/sprite.svg#geolocation"></use>
+                    </svg>
+                </a>
+                <a href="#" class="sidebar__action" aria-label="Statistics">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="src/icons/sprite.svg#Vector-1"></use>
+                    </svg>
+                </a>
+                <a href="#" class="sidebar__action" aria-label="Settings">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="src/icons/sprite.svg#settings"></use>
+                    </svg>
+                </a>
+            </nav>
+        </div>
+
+        <!-- ===== Sidebar Bottom ===== -->
+        <div class="sidebar__bottom">
+            <!-- Logout -->
+            <button class="sidebar__logout" type="button" aria-label="Logout">
+                <svg class="icon logout" aria-hidden="true">
+                    <use href="src/icons/sprite.svg#logout"></use>
+                </svg>
+            </button>
+
+            <!-- Theme Switch -->
+            <label class="theme-switch" aria-label="Toggle theme">
+                <input type="checkbox" class="theme-switch__checkbox">
+                <span class="theme-switch__slider">
+                    <span class="theme-switch__icon">
+                        <svg class="theme-switch__sun" aria-hidden="true">
+                            <use href="src/icons/sprite.svg#sun"></use>
+                        </svg>
+                        <svg class="theme-switch__moon" aria-hidden="true">
+                            <use href="src/icons/sprite.svg#moon"></use>
+                        </svg>
+                    </span>
+                </span>
+            </label>
+        </div>
+    </aside>
+
+    <!-- ================= MAIN LAYOUT ================= -->
+    <div class="layout">
+
+        <!-- ================= HEADER ================= -->
+        <header class="header">
+
+            <!-- Search -->
+            <label class="visually-hidden" for="search">Search city</label>
+            <input
+                    id="search"
+                    type="text"
+                    class="header__search"
+                    placeholder="Search city..."
+            >
+
+            <!-- User -->
+            <div class="user">
+                <div class="user__avatar">
+                    <div class="circle">
+                        <svg class="profile" width="30" height="30" aria-hidden="true">
+                            <use href="src/icons/sprite.svg#profile"></use>
+                        </svg>
+                    </div>
+                    <span class="user__name">Username</span>
+                </div>
+
+                <button class="user__toggle" type="button" aria-label="User menu">
+                    <svg class="arrow" width="24" height="24" aria-hidden="true">
+                        <use href="src/icons/sprite.svg#arrow"></use>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- ================= MAIN CONTENT ================= -->
+        <main class="main">
+
+            <!-- ===== Left Section ===== -->
+            <section class="section section-1">
+
+                <!-- Current Weather -->
+                <article class="weather--main">
+
+                    <!-- Weather Left -->
+                    <div class="weather__left">
+                        <span class="weather__country">-</span>
+
+                        <div>
+                            <h2 class="weather__city">No data</h2>
+                            <span class="weather__date">--</span>
+                        </div>
+
+                        <span class="weather__temp">No data</span>
+                    </div>
+
+                    <!-- Weather Right -->
+                    <div class="weather__right">
+
+                        <!-- Temperature Switch -->
+                        <label class="temp-switch" aria-label="Temperature unit">
+                            <input type="checkbox" class="temp-switch__input">
+                            <span class="temp-switch__slider">
+                                <span class="temp-switch__c">C</span>
+                                <span class="temp-switch__f">F</span>
+                            </span>
+                        </label>
+
+                        <!-- Weather Icon -->
+                        <img
+                                src="src/media/sun-clouds.png"
+                                class="weather--icon"
+                                alt="Cloudy weather"
+                        >
+
+                        <!-- Weather Meta -->
+                        <div class="weather__meta">
+                            <span class="weather__status">No data</span>
+                            <span class="weather__feels">no data</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Forecast -->
+                <section class="forecast widget">
+                    <h2 class="widget__title">Today / Week</h2>
+
+                    <!-- Hourly Forecast -->
+                    <div class="forecast__hours">
+
+                        <!-- Forecast Hour -->
+                        <div class="forecast-hour">
+                            <span class="forecast-hour__time">1PM</span>
+                            <img src="src/media/sun-clouds.png" alt="" class="weather-pic" width="30" height="30">
+                            <span class="forecast-hour__temp">20&deg;</span>
+                        </div>
+                        <div class="forecast-hour">
+                            <span class="forecast-hour__time">1PM</span>
+                            <img src="src/media/sun-clouds.png" alt="" class="weather-pic" width="30" height="30">
+                            <span class="forecast-hour__temp">20&deg;</span>
+                        </div>
+                        <div class="forecast-hour">
+                            <span class="forecast-hour__time">1PM</span>
+                            <img src="src/media/sun-clouds.png" alt="" class="weather-pic" width="30" height="30">
+                            <span class="forecast-hour__temp">20&deg;</span>
+                        </div>
+                        <div class="forecast-hour">
+                            <span class="forecast-hour__time">1PM</span>
+                            <img src="src/media/sun-clouds.png" alt="" class="weather-pic" width="30" height="30">
+                            <span class="forecast-hour__temp">20&deg;</span>
+                        </div>
+                        <div class="forecast-hour">
+                            <span class="forecast-hour__time">1PM</span>
+                            <img src="src/media/sun-clouds.png" alt="" class="weather-pic" width="30" height="30">
+                            <span class="forecast-hour__temp">20&deg;</span>
+                        </div>
+                        <div class="forecast-hour">
+                            <span class="forecast-hour__time">1PM</span>
+                            <img src="src/media/sun-clouds.png" alt="" class="weather-pic" width="30" height="30">
+                            <span class="forecast-hour__temp">20&deg;</span>
+                        </div>
+                        <div class="forecast-hour">
+                            <span class="forecast-hour__time">1PM</span>
+                            <img src="src/media/sun-clouds.png" alt="" class="weather-pic" width="30" height="30">
+                            <span class="forecast-hour__temp">20&deg;</span>
+                        </div>
+                    </div>
+
+                    <!-- Tomorrow Forecast -->
+                    <div class="forecast__tomorrow">
+                        <div class="forecast__info">
+                            <h4 class="forecast__day">Tomorrow</h4>
+                            <span class="forecast__desc">Thunder storm</span>
+                        </div>
+
+                        <img
+                                src="src/media/lightning.png"
+                                alt="Thunder storm"
+                                class="forecast__icon"
+                        >
+
+                        <span class="forecast__temp">14&deg;</span>
+                    </div>
+                </section>
+            </section>
+
+            <!-- ===== Right Section ===== -->
+            <section class="section section-2">
+
+                <!-- Highlights -->
+                <section class="highlights__widget">
+                    <h2 class="widget__title">Today Highlight</h2>
+
+                    <div class="highlights__grid">
+                        <div class="highlight">
+                            <h3 class="highlight__title">Precipitation</h3>
+                            <span class="highlight__value precipitation">--</span>
+                        </div>
+                        <div class="highlight">
+                            <h3 class="highlight__title">Humidity</h3>
+                            <span class="highlight__value humidity">--</span>
+                        </div>
+                        <div class="highlight">
+                            <h3 class="highlight__title">Wind Speed</h3>
+                            <span class="highlight__value wind-speed">--</span>
+                        </div>
+                        <div class="highlight">
+                            <h3 class="highlight__title">UV-Index</h3>
+                            <span class="highlight__value uv-index">--</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Other Cities -->
+                <section class="cities">
+                    <h3 class="widget__title">Other Cities</h3>
+
+                    <div class="cities__grid">
+                        <article class="city-card widget" data-city="nuevo">
+                            <span class="city-card__temp">--</span>
+                            <span class="city-card__name">China Nuevo</span>
+                            <img src="src/media/sun-clouds-rain.png" alt="Rainy weather" class="weather-pic">
+                        </article>
+                        <article class="city-card widget" data-city="dubai">
+                            <span class="city-card__temp">--</span>
+                            <span class="city-card__name">Dubai-UAE</span>
+                            <img src="src/media/sun-clouds-rain.png" alt="Rainy weather" class="weather-pic">
+                        </article>
+                        <article class="city-card widget" data-city="washington">
+                            <span class="city-card__temp">--</span>
+                            <span class="city-card__name">USA</span>
+                            <img src="src/media/sun-clouds-rain.png" alt="Rainy weather" class="weather-pic">
+                        </article>
+                        <article class="city-card widget" data-city="canada">
+                            <span class="city-card__temp">--</span>
+                            <span class="city-card__name">Canada</span>
+                            <img src="src/media/sun-clouds-rain.png" alt="Rainy weather" class="weather-pic">
+                        </article>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+</div>
+
+<!-- ================= SCRIPTS ================= -->
+<script type="module" src="src/js/main.js"></script>
+</body>
+</html>

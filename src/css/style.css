@@ -1,0 +1,710 @@
+/* ================= IMPORTS ================= */
+@import url('normalize.css');
+
+
+/* ================= CSS VARIABLES ================= */
+:root {
+    /* Цветовая палитра */
+    --color-bg-primary: #060C1A;
+    --color-bg-secondary: #0E1421;
+    --color-bg-tertiary: #1D325F;
+    --color-accent: #742BEC;
+    --color-text-primary: #FFFFFF;
+    --color-text-secondary: #676B73;
+    --color-text-tertiary: #C0C0C0;
+
+    /* Градиенты */
+    --gradient-widget: linear-gradient(90deg,
+    var(--color-bg-secondary) 0%,
+    var(--color-bg-tertiary) 50%,
+    var(--color-bg-secondary) 100%);
+    --gradient-highlight: radial-gradient(
+            circle at center,
+            var(--color-bg-tertiary) 0%,
+            var(--color-bg-secondary) 100%
+    );
+
+    /* Размеры */
+    --radius-small: 15px;
+    --radius-medium: 25px;
+    --radius-large: 50px;
+    --radius-full: 50%;
+
+    /* Тени */
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.2);
+
+    /* Шрифты */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-size-2xs: 0.6857rem; /* 11px */
+    --font-size-xs: 0.75rem;    /* 12px */
+    --font-size-sm: 0.875rem;   /* 14px */
+    --font-size-md: 0.9375rem;  /* 15px */
+    --font-size-base: 1rem;     /* 16px */
+    --font-size-lg: 1.25rem;    /* 20px */
+    --font-size-xl: 1.5rem;     /* 24px */
+    --font-size-2xl: 2rem;      /* 32px */
+    --font-size-3xl: 2.25rem;   /* 36px */
+    --font-size-4xl: 2.5rem;    /* 40px */
+    --font-size-5xl: 3rem;      /* 48px */
+    --font-size-6xl: 4rem;      /* 64px */
+
+    /* spacing */
+    --space-xs: 8px;
+    --space-sm: 16px;
+    --space-md: 24px;
+
+    /* animation */
+    --transition-base: 0.3s ease;
+}
+
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= BASE ================= */
+body {
+    background: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-family), sans-serif;
+    font-weight: 400;
+}
+
+/* ================= HEADER ================= */
+header {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    height: fit-content;
+}
+
+button {
+    border: none;
+    background: none;
+    color: var(--color-text-primary);
+    cursor: pointer;
+}
+
+/* ================= LAYOUT ================= */
+.app {
+    display: grid;
+    grid-template-columns: 100px auto;
+    padding: 30px 30px 45px 30px;
+    gap: 30px;
+}
+
+/* ================= UTILITIES ================= */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    border: 0;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    max-width: 87px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 30px;
+    padding: 20px 8px;
+    background-color: var(--color-bg-secondary);
+}
+
+
+.sidebar__top{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-height: 516px;
+    gap: 3em;
+}
+
+.sidebar__nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 260px;
+}
+
+/* ================= SEARCHER ================= */
+
+.header__search {
+    padding: 17px 64px;
+    background-color: var(--color-bg-secondary);
+    border: none;
+    outline: none;
+    color: var(--color-text-primary);
+    border-radius: 50px;
+    min-width: 50%;
+    background-image: url("../icons/search.svg");
+    background-position: 22px;
+    background-repeat: no-repeat;
+}
+
+.header__search::placeholder {
+    font-family: var(--font-family), sans-serif;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.header__search:focus::placeholder {
+    opacity: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    font-size: var(--font-size-xs);
+    gap: 10px;
+}
+
+.icon {
+    color: var(--color-text-secondary);
+    width: 26px;
+    height: 26px;
+}
+
+.arrow {
+    color: var(--color-text-secondary);
+}
+
+.logout {
+    color: var(--color-text-primary);
+}
+
+.sidebar__action:hover .icon {
+    color: var(--color-accent);
+    transition: all 0.3s ease-in-out;
+}
+
+.sidebar__bottom {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/*toggle-mode-button*/
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 28px;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.theme-switch__slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-text-tertiary);
+    transition: .4s;
+    border-radius: 34px;
+}
+
+/* Контейнер для иконок внутри ползунка */
+.theme-switch__icon {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    left: 2px;
+    top: 2px;
+    background-color: var(--color-text-primary);
+    border-radius: 50%;
+    transition: .4s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+/* Иконки внутри контейнера */
+.theme-switch__sun, .theme-switch__moon {
+    width: 14px;
+    height: 14px;
+    position: absolute;
+    transition: opacity .4s, transform .4s;
+}
+
+.theme-switch__sun {
+    color: #FFA500;
+    opacity: 1;
+}
+
+.theme-switch__moon {
+    color: #4A4A4A;
+    opacity: 0;
+}
+
+/* Анимация при переключении toggle-button */
+input:checked + .theme-switch__slider {
+    background-color: #0C0C0C;
+}
+
+input:checked + .theme-switch__slider .theme-switch__icon {
+    transform: translateX(22px);
+    background-color: #333;
+}
+
+input:checked + .theme-switch__slider .theme-switch__sun {
+    opacity: 0;
+    transform: rotate(90deg);
+}
+
+input:checked + .theme-switch__slider .theme-switch__moon {
+    opacity: 1;
+    color: #FFF;
+    transform: rotate(0deg);
+}
+
+input:focus + .theme-switch__slider {
+    box-shadow: 0 0 1px #0C0C0C;
+}
+
+
+/* ================= PROFILE LABEL ================= */
+
+.circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user {
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    min-width: 24.4%;
+    background-color: var(--color-bg-secondary);
+}
+
+.user__info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user__name {
+    color: var(--color-text-primary);
+}
+
+.user__avatar {
+    color: var(--color-bg-primary);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.user__toggle {
+    width: 24px;
+    height: 24px;
+}
+
+/* ================= MAIN SETTINGS ================= */
+
+.main {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 35px;
+    height: 100%;
+    position: relative;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    row-gap: 5%;
+    min-width: 50%;
+}
+
+.section-2 {
+    min-width: 46%;
+    row-gap: 3.6%;
+}
+
+/* ================= WEATHER ================= */
+.weather--main {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    padding: 5% 7%;
+    width: 100%;
+    height: 60%;
+    max-height: 400px;
+    max-width: 676px;
+    background-color: var(--color-bg-secondary);
+    border-radius: 50px;
+}
+
+.weather--icon {
+    width: auto;
+    height: 50%;
+}
+
+.weather__left, .weather__right {
+    display: flex;
+    flex-direction: column;
+    gap: 10%;
+    height: 100%;
+    max-height: 350px;
+}
+
+.weather__right {
+    text-align: right;
+    align-items: end;
+    gap: 5%;
+}
+
+.weather__country {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-accent);
+    border-radius: 30px;
+    padding: 10px 13px;
+    font-size: var(--font-size-base);
+    max-height: 70.3%;
+    width: fit-content;
+}
+
+.weather__country::before {
+    content: ''; /* Пустой контент */
+    color: var(--color-accent);
+    display: inline-block;
+    width: 15px; /* Укажи нужную ширину */
+    height: 20px; /* Укажи нужную высоту */
+    background-image: url("../icons/geolocation.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain; /* или cover, или точные размеры */
+    margin-right: 0.5rem; /* Отступ от текста */
+    vertical-align: middle; /* Выравнивание по вертикали */
+}
+
+.weather__city {
+    font-size: var(--font-size-4xl);
+    font-weight: 600;
+}
+
+.weather__status {
+    display: block;
+    font-size: 32px;
+}
+
+.weather__temp {
+    display: block;
+    font-size: var(--font-size-6xl);
+    font-weight: 500;
+    line-height: 50px;
+}
+
+.weather__date, .weather__weekday, .weather__feels {
+    font-size: var(--font-size-base);
+}
+
+/* ================= TEMP SWITCHER ================= */
+
+.temp-switch {
+    position: relative;
+    display: inline-block;
+    width: 88px;
+    min-height: 44px;
+}
+
+.temp-switch__input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.temp-switch__slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-bg-primary);
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.temp-switch__slider:before {
+    position: absolute;
+    content: "";
+    height: 100%;
+    width: 53px;
+    left: 0;
+    bottom: 0;
+    background-color: var(--color-text-primary);
+    transition: .4s;
+    border-radius: 34px;
+}
+
+input:checked + .temp-switch__slider {
+    background-color: var(--color-text-primary);
+}
+
+input:checked + .temp-switch__slider:before {
+    background-color: var(--color-bg-primary);
+}
+
+input:checked + .temp-switch__slider:before {
+    transform: translateX(70%);
+}
+
+input:focus + .temp-switch__slider {
+    box-shadow: 0 0 1px #2196F3;
+}
+
+.temp-switch__slider .temp-switch__c,
+.temp-switch__slider .temp-switch__f {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: var(--font-size-base);
+    font-weight: bold;
+    color: var(--color-text-primary);
+}
+
+.temp-switch__slider .temp-switch__c {
+    color: var(--color-bg-primary);
+}
+
+.temp-switch__slider .temp-switch__c {
+    left: 20px;
+}
+
+.temp-switch__slider .temp-switch__f {
+    right: 20px;
+}
+
+input:checked + .temp-switch__slider .temp-switch__c {
+    display: block;
+}
+
+
+/* ================= FORECAST ================= */
+.forecast {
+    padding: 5% 4.5%;
+    background-color: var(--color-bg-secondary);
+    border-radius: 50px;
+    max-width: 676px;
+}
+
+.widget__title {
+    font-size: var(--font-size-lg);
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.forecast__hours {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 27px;
+    background: var(--gradient-widget);
+    border-radius: 30px;
+    max-width: 100%;
+}
+
+.forecast-hour {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: column;
+    padding: 8px 10px;
+    min-height: 117px;
+    border-radius: var(--radius-small);
+    border: 0.5px solid rgba(234, 234, 234, 0.54);
+    background-color: rgba(255, 255, 255, 0.06);
+    box-shadow: 5px 6px 6.8px 1px rgba(0, 0, 0, 0.17);
+    width: 10%;
+}
+
+.forecast__tomorrow {
+    background: var(--gradient-widget);
+    border-radius: 30px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    padding: 20px 23px;
+    margin-top: 10%;
+}
+
+.forecast__icon {
+    width: 30%;
+    height: auto;
+    position: absolute;
+    right: 0;
+    top: -90%;
+}
+
+.forecast__day {
+    font-size: var(--font-size-sm);
+    font-weight: 400;
+    line-height: 16px;
+}
+
+.forecast__desc {
+    font-size: var(--font-size-2xs);
+    font-weight: 400;
+    color: var(--color-text-secondary);
+}
+
+.forecast__temp {
+    font-size: var(--font-size-3xl);
+}
+
+
+/* ================= HIGHLIGHTS ================= */
+
+.highlights__widget {
+    padding: 5% 4.5%;
+    background: var(--gradient-highlight);
+    border-radius: 50px;
+    margin-top: 4%;
+}
+
+.highlights__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr;
+    gap: 3%;
+    width: 100%;
+}
+
+.highlight {
+    background-color: var(--color-bg-secondary);
+    border-radius: 30px;
+    padding: 6% 7%;
+}
+
+.highlight__value {
+    font-size: var(--font-size-6xl);
+    font-weight: 600;
+}
+
+/* ================= CITIES ================= */
+
+.cities {
+    background-color: var(--color-bg-primary);
+    padding: 5%;
+}
+
+.cities__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr;
+    gap: 32px;
+}
+
+.city-card {
+    padding: 7%;
+    position: relative;
+    border-radius: var(--radius-medium);
+    background-color: var(--color-bg-secondary);
+}
+
+.city-card .weather-pic {
+    width: 30%;
+    height: auto;
+    position: absolute;
+    bottom: 20%;
+    right: 10%;
+}
+
+.city-card__temp {
+    font-size: var(--font-size-5xl);
+}
+
+.city-card__name {
+    display: block;
+    font-size: var(--font-size-md);
+    font-weight: 400;
+    margin-top: 5px;
+}
+
+/* Светлая тема */
+body.light-theme {
+    /* Цветовая палитра светлой темы */
+    --color-bg-primary: rgba(236, 241, 246, 0.84);
+    --color-bg-secondary: #FFFFFF;
+    --color-bg-tertiary: #E8ECF4;
+    --color-text-primary: #1A1A2E;
+    --color-text-secondary: #4A5568; /* Темно-серый, хорошо виден на светлом фоне */
+    --color-text-tertiary: #718096;
+
+    /* Градиенты для светлой темы */
+    --gradient-widget: linear-gradient(90deg,
+    var(--color-bg-secondary) 0%,
+    var(--color-bg-tertiary) 50%,
+    var(--color-bg-secondary) 100%);
+    --gradient-highlight: radial-gradient(
+            circle at center,
+            var(--color-bg-tertiary) 0%,
+            var(--color-bg-secondary) 100%
+    );
+}
+
+.light-theme .weather__country {
+    color: var(--color-bg-tertiary);
+}
+
+.light-theme .header__search {
+    background-image: url("../icons/search-dark.svg");
+}
+
+.light-theme .arrow {
+    color: black;
+}
+
+.light-theme .theme-switch__slider {
+    background-color: var(--color-bg-tertiary);
+}
+
+/* Выпадающее меню в шапке */
+
+.menu__card {
+    margin-top: 1%;
+    margin-left: auto;
+    border-radius: var(--radius-medium);
+    width: 24.4%;
+    background-color: var(--color-bg-secondary);
+    height: fit-content;
+    padding: 2%;
+    transition: all 0.4s ease-in-out;
+}
+
+.menu__link {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+}
